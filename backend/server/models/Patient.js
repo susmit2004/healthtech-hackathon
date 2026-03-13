@@ -4,14 +4,21 @@ const patientSchema = new mongoose.Schema({
 
 user:{
 type:mongoose.Schema.Types.ObjectId,
-ref:"User"
+ref:"User",
+required: true
 },
 
-age:Number,
-gender:String,
-phone:String,
-address:String
+age: Number,
+gender: {
+  type: String,
+  enum: ['male', 'female', 'other']
+},
+phone: String,
+address: String,
+bloodGroup: String,
+allergies: [String],
+medicalHistory: [String]
 
-});
+}, {timestamps: true});
 
 module.exports = mongoose.model("Patient",patientSchema);

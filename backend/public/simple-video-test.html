@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Video Test</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0a0e27;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #667eea;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .video-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+    
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px;
+    }
+    
+    button:hover {
+      background: #5568d3;
+    }
+    
+    .info {
+      background: #1a1f3a;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    
+    .success {
+      color: #4ade80;
+    }
+    
+    .error {
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎥 Simple Video Test</h1>
+    
+    <div class="video-container">
+      <video id="localVideo" autoplay playsinline muted></video>
+    </div>
+    
+    <div style="text-align: center;">
+      <button onclick="startVideo()">Start Video</button>
+      <button onclick="stopVideo()">Stop Video</button>
+    </div>
+    
+    <div id="info" class="info">
+      Click "Start Video" to begin...
+    </div>
+  </div>
+
+  <script>
+    let stream = null;
+    const video = document.getElementById('localVideo');
+    const info = document.getElementById('info');
+
+    function log(message, type = 'info') {
+      const timestamp = new Date().toLocaleTimeString();
+      const className = type === 'error' ? 'error' : type === 'success' ? 'success' : '';
+      info.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+      console.log(message);
+    }
+
+    async function startVideo() {
+      try {
+        log('📹 Requesting camera access...', 'info');
+        
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            facingMode: 'user'
+          },
+          audio: true
+        });
+        
+        log('✅ Camera access granted!', 'success');
+        
+        // Log stream info
+        stream.getTracks().forEach(track => {
+          log(`Track: ${track.kind} - ${track.label}`, 'success');
+          log(`  enabled: ${track.enabled}, readyState: ${track.readyState}`, 'info');
+          
+          if (track.kind === 'video') {
+            const settings = track.getSettings();
+            log(`  resolution: ${settings.width}x${settings.height}`, 'info');
+          }
+        });
+        
+        // Set video source
+        video.srcObject = stream;
+        
+        // Wait for video to load
+        video.onloadedmetadata = () => {
+          log(`✅ Video metadata loaded: ${video.videoWidth}x${video.videoHeight}`, 'success');
+        };
+        
+        video.onplay = () => {
+          log('✅ Video is playing!', 'success');
+        };
+        
+        // Explicitly play
+        await video.play();
+        log('✅ Video started successfully!', 'success');
+        
+      } catch (error) {
+        log(`❌ Error: ${error.name} - ${error.message}`, 'error');
+        
+        if (error.name === 'NotAllowedError') {
+          log('Please allow camera access in your browser', 'error');
+        } else if (error.name === 'NotFoundError') {
+          log('No camera found', 'error');
+        }
+      }
+    }
+
+    function stopVideo() {
+      if (stream) {
+        stream.getTracks().forEach(track => {
+          track.stop();
+          log(`🛑 Stopped ${track.kind} track`, 'info');
+        });
+        video.srcObject = null;
+        stream = null;
+        log('✅ Video stopped', 'success');
+      }
+    }
+  </script>
+</body>
+</html>

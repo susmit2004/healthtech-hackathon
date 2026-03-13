@@ -1,27 +1,44 @@
 const jwt = require("jsonwebtoken");
 
-module.exports = (req,res,next)=>{
+// Protect routes - verify JWT token
+const protect = (req, res, next) => {
+  const token = req.headers.authorization;
 
-const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).json({ message: "No token provided" });
+  }
 
-if(!token)
-return res.status(401).json("No token");
+  try {
+    const decoded = jwt.verify(
+      token.split(" ")[1],
+      process.env.JWT_SECRET
+    );
 
-try{
+    req.user = decoded;
+    next();
+  } catch (error) {
+    res.status(401).json({ message: "Invalid token" });
+  }
+};
 
-const decoded = jwt.verify(
-token.split(" ")[1],
-process.env.JWT_SECRET
-);
+// Authorize specific roles
+const authorize = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
 
-req.user = decoded;
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({ 
+        message: `User role '${req.user.role}' is not authorized to access this route` 
+      });
+    }
 
-next();
+    next();
+  };
+};
 
-}catch(error){
-
-res.status(401).json("Invalid token");
-
-}
-
-}
+// Export both named exports and default
+module.exports = protect;
+module.exports.protect = protect;
+module.exports.authorize = authorize;

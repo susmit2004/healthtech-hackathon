@@ -1,0 +1,467 @@
+.consultations {
+  padding: 24px;
+}
+
+.consultations-header h1 {
+  font-size: 28px;
+  color: #e4e7eb;
+  margin-bottom: 24px;
+}
+
+.consultations-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* Video Consultation Card */
+.video-consultation-card {
+  padding: 40px;
+  background: #1a1f3a;
+  border: 1px solid #252b4a;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.consultation-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.video-consultation-card h2 {
+  font-size: 24px;
+  color: #e4e7eb;
+  margin-bottom: 12px;
+}
+
+.video-consultation-card > p {
+  color: #8b92b0;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+/* Available Consultations */
+.available-consultations {
+  margin-top: 32px;
+  text-align: left;
+}
+
+.available-consultations h3 {
+  font-size: 18px;
+  color: #e4e7eb;
+  margin-bottom: 16px;
+}
+
+.consultations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.consultation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #252b4a;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.consultation-item:hover {
+  background: #2d3454;
+}
+
+.consultation-item-info h4 {
+  font-size: 16px;
+  color: #e4e7eb;
+  margin-bottom: 4px;
+}
+
+.consultation-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8b92b0;
+  font-size: 14px;
+}
+
+.consultation-time .icon {
+  font-size: 16px;
+}
+
+.btn-start-consultation {
+  padding: 10px 20px;
+  background: #ff6b35;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-start-consultation:hover {
+  background: #ff5722;
+  transform: translateY(-2px);
+}
+
+/* No Consultations */
+.no-consultations {
+  padding: 40px 20px;
+}
+
+.no-consultations p {
+  color: #8b92b0;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.no-consultations .hint {
+  color: #6b7280;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Consultation Stats */
+.consultation-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #1a1f3a;
+  border: 1px solid #252b4a;
+  border-radius: 12px;
+}
+
+.stat-icon {
+  font-size: 32px;
+}
+
+.stat-content h3 {
+  font-size: 14px;
+  color: #8b92b0;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e4e7eb;
+}
+
+/* Video Consultation Room */
+.video-consultation-room {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #0a0e27;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background: #1a1f3a;
+  border-bottom: 1px solid #252b4a;
+}
+
+.video-header-info h2 {
+  font-size: 20px;
+  color: #e4e7eb;
+  margin-bottom: 4px;
+}
+
+.consultation-time {
+  color: #8b92b0;
+  font-size: 14px;
+}
+
+.btn-end-call {
+  padding: 12px 24px;
+  background: #ef4444;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-end-call:hover {
+  background: #dc2626;
+}
+
+/* Video Container */
+.video-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.video-main {
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16/9;
+  background: #1a1f3a;
+  border-radius: 16px;
+  border: 2px solid #252b4a;
+  overflow: hidden;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.video-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.video-name {
+  font-size: 24px;
+  color: #e4e7eb;
+  font-weight: 600;
+}
+
+.video-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #10b98120;
+  border-radius: 20px;
+  color: #10b981;
+  font-size: 14px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Self Video */
+.video-self {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  width: 240px;
+  aspect-ratio: 4/3;
+  background: #252b4a;
+  border-radius: 12px;
+  border: 2px solid #3d4466;
+  overflow: hidden;
+}
+
+.video-placeholder-small {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.video-avatar-small {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff5722 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.video-name-small {
+  font-size: 14px;
+  color: #e4e7eb;
+}
+
+/* Video Controls */
+.video-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: #1a1f3a;
+  border-top: 1px solid #252b4a;
+}
+
+.control-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: #252b4a;
+  border: 1px solid #3d4466;
+  border-radius: 12px;
+  color: #e4e7eb;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+  background: #2d3454;
+  border-color: #5865f2;
+}
+
+.control-btn.danger {
+  background: #ef444420;
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.control-btn.danger:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.control-icon {
+  font-size: 24px;
+}
+
+/* Consultation Sidebar */
+.consultation-sidebar {
+  position: absolute;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  max-height: calc(100vh - 200px);
+  background: #1a1f3a;
+  border: 1px solid #252b4a;
+  border-radius: 12px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  margin-bottom: 24px;
+}
+
+.sidebar-section h3 {
+  font-size: 16px;
+  color: #e4e7eb;
+  margin-bottom: 12px;
+}
+
+.patient-info p {
+  color: #8b92b0;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.patient-info strong {
+  color: #e4e7eb;
+}
+
+.sidebar-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: #252b4a;
+  border: 1px solid #3d4466;
+  border-radius: 8px;
+  color: #e4e7eb;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 8px;
+}
+
+.sidebar-btn:hover {
+  background: #2d3454;
+  border-color: #5865f2;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8b92b0;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .consultations-content {
+    grid-template-columns: 1fr;
+  }
+
+  .consultation-sidebar {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .video-self {
+    width: 180px;
+    bottom: 120px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .control-btn {
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+
+  .control-icon {
+    font-size: 20px;
+  }
+}

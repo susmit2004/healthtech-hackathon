@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>TeleHealth++ API Test</h1>
+    <button onclick="testLogin()">Test Login</button>
+    <button onclick="testAppointments()">Test Appointments</button>
+    <pre id="output"></pre>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        const output = document.getElementById('output');
+
+        async function testLogin() {
+            output.textContent = 'Testing login...';
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'doctor@test.com',
+                        password: 'doctor123'
+                    })
+                });
+                const data = await response.json();
+                output.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.token) {
+                    localStorage.setItem('token', data.token);
+                    output.textContent += '\n\n✅ Token saved to localStorage';
+                }
+            } catch (error) {
+                output.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function testAppointments() {
+            output.textContent = 'Testing appointments...';
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/appointments`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await response.json();
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                output.textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
